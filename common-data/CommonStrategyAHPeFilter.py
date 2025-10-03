@@ -49,11 +49,15 @@ condition3 = (df['A股股息率(TTM)'] > 4) & \
 # 组合条件：同时满足三个条件
 condition_all = condition & condition2 & condition3
 filtered_df_all = df[condition_all]
+print(f"\n=== 第三个筛选结果（静>TTM>动 && 股息率 > 4 && A股市盈率 < H股市盈率） ===")
+print(f"筛选后数据行数: {len(filtered_df_all)}")
 
 output_path_all = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_三重条件.csv"
 filtered_df_all.to_csv(output_path_all, index=False, encoding='utf-8-sig')
 
 condition_2_3 = condition2 & condition3
 filtered_df_2_3 = df[condition_2_3]
+print(f"\n=== 第四个筛选结果（静>TTM>动 && 股息率 > 4） ===")
+print(f"筛选后数据行数: {len(filtered_df_2_3)}")
 output_path_2_3 = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_市盈率动静之间_股息率.csv"
 filtered_df_2_3.to_csv(output_path_2_3, index=False, encoding='utf-8-sig')
