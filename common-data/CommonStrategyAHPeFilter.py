@@ -23,3 +23,18 @@ print(f"筛选后数据行数: {len(filtered_df)}")
 # 保存结果
 output_path = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_A股低于H股市盈率.csv"
 filtered_df.to_csv(output_path, index=False, encoding='utf-8-sig')
+
+## 继续第二个筛选条件，找出市盈率处于动静之间的
+# 第二个筛选条件：A股市盈率（静） > A股市盈率(TTM) > A股市盈率（动）
+condition2 = (df['A股市盈率（静）'] > df['A股市盈率(TTM)']) & \
+             (df['A股市盈率(TTM)'] > df['A股市盈率（动）']) & \
+             (df['A股市盈率（静）'].notna()) & \
+             (df['A股市盈率(TTM)'].notna()) & \
+             (df['A股市盈率（动）'].notna())
+combined_condition = condition & condition2
+filtered_df_combined = df[combined_condition]
+
+print(f"\n=== 第二个筛选结果（静>TTM>动） ===")
+print(f"筛选后数据行数: {len(filtered_df_combined)}")
+output_path2 = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_A股市盈率处于动静之间.csv"
+filtered_df_combined.to_csv(output_path2, index=False, encoding='utf-8-sig')
