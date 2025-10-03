@@ -38,3 +38,17 @@ print(f"\n=== 第二个筛选结果（静>TTM>动） ===")
 print(f"筛选后数据行数: {len(filtered_df_combined)}")
 output_path2 = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_A股市盈率处于动静之间.csv"
 filtered_df_combined.to_csv(output_path2, index=False, encoding='utf-8-sig')
+
+
+# 第三个筛选条件：A股股息率(TTM) > 4 且 H股股息率(TTM) > 4
+condition3 = (df['A股股息率(TTM)'] > 4) & \
+             (df['H股股息率(TTM)'] > 4) & \
+             (df['A股股息率(TTM)'].notna()) & \
+             (df['H股股息率(TTM)'].notna())
+
+# 组合条件：同时满足三个条件
+condition_all = condition & condition2 & condition3
+filtered_df_all = df[condition_all]
+
+output_path_all = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_三重条件.csv"
+filtered_df_all.to_csv(output_path_all, index=False, encoding='utf-8-sig')
