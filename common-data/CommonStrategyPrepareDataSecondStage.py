@@ -26,30 +26,60 @@ for i, row in df.iterrows():
     # A股
     try:
         a_data = ak.stock_individual_spot_xq(symbol=row['A股代码_雪球'], token=TOKEN)
+        print(f"a_data的形状: {a_data.shape}")
+        print(f"a_data的所有列:{list(a_data.columns)}")
+        print(f"a_data内容:\n{a_data}")
+
+        #将数据转换为字典格式，方便查找
+        a_data_dict = dict(zip(a_data['item'], a_data['value']))
+        print(f"转换后的字段: {a_data_dict}")
         for metric in METRICS:
             field_name = '股息率(TTM)' if metric == '股息率(TTM)' else \
                 '市盈率(TTM)' if metric == '市盈率(TTM)' else \
                     '市盈率(静)' if metric == '市盈率（静）' else \
                         '市盈率(动)' if metric == '市盈率（动）' else '市净率'
 
-            df.at[i, f'A股{metric}'] = a_data[field_name].iloc[0] if field_name in a_data.columns else None
-    except:
-        pass
+            print(f"field_name:{field_name}")
+            print(f"field_name 在 a_data.columns 中: {field_name in a_data.columns}")
 
+            # 从字段中获取对应的值
+            value = a_data_dict.get(field_name, None)
+
+            df.at[i, f'A股{metric}'] = value
+            print(f"赋值结果: df.at[{i}, 'A股{metric}'] = {df.at[i, f'A股{metric}']}")
+    except Exception as e:
+        print(f"执行报错")
+        print(f"错误类型:{type(e).__name__}")
+        import traceback
+        traceback.print_exc()
+
+        pass
     time.sleep(0.5)
 
     # H股
     try:
-        h_data = ak.stock_individual_spot_xq(symbol=row['H股代码_雪球'], token=TOKEN)
+        # 特殊处理，雪球针对港股不需要加HK开头
+        h_symbol = str(row['H股代码_雪球']).replace('HK', '')
+        h_data = ak.stock_individual_spot_xq(symbol=h_symbol, token=TOKEN)
+
+        h_data_dict = dict(zip(h_data['item'], h_data['value']))
+        print(f"转换后的字典:{h_data_dict}")
+
         for metric in METRICS:
             field_name = '股息率(TTM)' if metric == '股息率(TTM)' else \
                 '市盈率(TTM)' if metric == '市盈率(TTM)' else \
                     '市盈率(静)' if metric == '市盈率（静）' else \
                         '市盈率(动)' if metric == '市盈率（动）' else '市净率'
 
-            df.at[i, f'H股{metric}'] = h_data[field_name].iloc[0] if field_name in h_data.columns else None
-    except:
-        pass
+            value = h_data_dict.get(field_name, None)
+
+            df.at[i, f'H股{metric}'] = value
+    except Exception as e:
+        print(f"执行报错")
+        print(f"错误类型:{type(e).__name__}")
+        import traceback
+
+        traceback.print_exc()
 
     time.sleep(0.5)
 
