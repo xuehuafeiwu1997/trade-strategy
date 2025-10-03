@@ -6,8 +6,8 @@ import pandas as pd
 
 
 # 配置
-INPUT_FILE = "D:\\量化\\A_H_Strict_List_雪球格式.csv"
-OUTPUT_FILE = "D:\\量化\\A_H_Strict_List_完整估值.csv"
+INPUT_FILE = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_雪球格式.csv"
+OUTPUT_FILE = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_完整估值.csv"
 TOKEN = "e67dd5ce73ac7ec3dd7692040ded09399c9d043f"
 METRICS = ['股息率(TTM)', '市盈率(TTM)', '市盈率（静）', '市盈率（动）', '市净率']
 

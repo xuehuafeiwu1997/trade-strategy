@@ -72,7 +72,7 @@ def get_strict_ah_companies():
 def process_ah_stocks(file_path):
     # 1. 读取csv文件
     try:
-        df = pd.read_csv(file_patha, encoding="utf-8-sig")
+        df = pd.read_csv(file_path, encoding="utf-8-sig")
         print(f"成功读取文件，共{len(df)}行")
     except UnicodeDecodeError:
         try:
@@ -231,7 +231,7 @@ if __name__ == "__main__":
     # print(ak.__version__)
 
     # 1. 获取所有A股和H股公司列表
-    targetPath = "D:\\量化\\A_H_Strict_List.csv"
+    targetPath = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List.csv"
     try:
         df = get_strict_ah_companies()
         if df is not None:
@@ -259,6 +259,6 @@ if __name__ == "__main__":
         output_csv_path = save_processed_data_to_new_file(
             df=process_df,
             original_file_path=targetPath,
-            output_file_name="D:\\量化\\A_H_Strict_List_雪球格式.csv"
+            output_file_name="/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_雪球格式.csv"
         )
         print(f"\n✅ 处理后的数据已保存至: {output_csv_path}")
