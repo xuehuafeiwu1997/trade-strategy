@@ -61,3 +61,6 @@ print(f"\n=== 第四个筛选结果（静>TTM>动 && 股息率 > 4） ===")
 print(f"筛选后数据行数: {len(filtered_df_2_3)}")
 output_path_2_3 = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_市盈率动静之间_股息率.csv"
 filtered_df_2_3.to_csv(output_path_2_3, index=False, encoding='utf-8-sig')
+
+
+# https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/Index?type=web&code=sh600519#lrb-0
