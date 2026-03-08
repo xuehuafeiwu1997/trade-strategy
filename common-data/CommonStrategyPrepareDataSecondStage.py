@@ -8,7 +8,7 @@ import pandas as pd
 # 配置
 INPUT_FILE = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_雪球格式.csv"
 OUTPUT_FILE = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_完整估值.csv"
-TOKEN = "e67dd5ce73ac7ec3dd7692040ded09399c9d043f"
+TOKEN = "089d79f06ee92d795d3698468670a5d9dbadf407"
 METRICS = ['股息率(TTM)', '市盈率(TTM)', '市盈率（静）', '市盈率（动）', '市净率']
 
 # 读取数据
