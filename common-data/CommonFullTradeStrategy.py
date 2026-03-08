@@ -75,17 +75,20 @@ def get_strict_ah_companies():
 """
 
 
-def process_ah_stocks(file_path):
-    # 1. 读取csv文件
-    try:
-        df = pd.read_csv(file_path, encoding="utf-8-sig")
-        print(f"成功读取文件，共{len(df)}行")
-    except UnicodeDecodeError:
-        try:
-            df = pd.read_csv(file_path, encoding="gbk")
-            print(f"使用GBK编码成功读取文件，共{len(df)}行")
-        except Exception as e:
-            raise Exception(f"读取文件失败: {e}")
+# def process_ah_stocks(file_path):
+#     # 1. 读取csv文件
+#     try:
+#         df = pd.read_csv(file_path, encoding="utf-8-sig")
+#         print(f"成功读取文件，共{len(df)}行")
+#     except UnicodeDecodeError:
+#         try:
+#             df = pd.read_csv(file_path, encoding="gbk")
+#             print(f"使用GBK编码成功读取文件，共{len(df)}行")
+#         except Exception as e:
+#             raise Exception(f"读取文件失败: {e}")
+
+def process_ah_stocks(df):
+    print(f"接收到内存中的数据，共{len(df)}行")
 
     # 检查必要的列是否存在
     required_columns = ['公司名称', 'A股股票代码', 'H股股票代码']
@@ -258,7 +261,7 @@ if __name__ == "__main__":
         print(f"❌ 执行失败：{e}")
 
     # 2. 查询A股和H股公司对应的市盈率，找出A股市盈率低于H股的公司
-    process_df = process_ah_stocks(targetPath)
+    process_df = process_ah_stocks(df)
 
     if process_df is not None:
         #保存到新的csv文件中
@@ -272,7 +275,9 @@ if __name__ == "__main__":
     # 3. 获取股票相关详情的信息
 
     # 读取数据
-    df = pd.read_csv(INPUT_FILE)
+    # df = pd.read_csv(INPUT_FILE)
+
+    df = process_df.copy()  # ✅ 使用上一步的内存数据
 
     # 添加新列
     for metric in METRICS:
@@ -354,16 +359,25 @@ if __name__ == "__main__":
 
     # 4. 最终结果为:
     #读取原始文件
-    file_path = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_完整估值.csv"
-    df = pd.read_csv(file_path)
+    # file_path = "/Users/xumingyang/Desktop/tradeStrategy/A_H_Strict_List_完整估值.csv"
+    # df = pd.read_csv(file_path)
 
     print(f"=====数据概览====")
     print(f"数据形状:{df.shape}")
     print(f"列名:{df.columns.tolist()}")
 
     # 数据预处理
-    df['A股市盈率(TTM)'] = pd.to_numeric(df['A股市盈率(TTM)'], errors='coerce')
-    df['H股市盈率(TTM)'] = pd.to_numeric(df['H股市盈率(TTM)'], errors='coerce')
+    # df['A股市盈率(TTM)'] = pd.to_numeric(df['A股市盈率(TTM)'], errors='coerce')
+    # df['H股市盈率(TTM)'] = pd.to_numeric(df['H股市盈率(TTM)'], errors='coerce')
+    # 数据预处理：将所有估值指标转为数值
+    for col in [
+        'A股市盈率(TTM)', 'H股市盈率(TTM)',
+        'A股市盈率（静）', 'A股市盈率（动）',
+        'A股股息率(TTM)', 'H股股息率(TTM)',
+        'A股市净率', 'H股市净率'
+    ]:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors='coerce')
 
     # 筛选条件
     condition = (df['A股市盈率(TTM)'] <= df['H股市盈率(TTM)']) & (df['A股市盈率(TTM)'].notna()) & (
